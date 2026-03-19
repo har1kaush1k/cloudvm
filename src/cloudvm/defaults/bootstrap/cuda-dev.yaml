@@ -1,0 +1,19 @@
+id: cuda-dev
+description: Set up a CUDA development environment with common tools
+applies_to:
+  - gcp-l4-dev
+  - gcp-a100x2
+commands:
+  - sudo apt-get update && sudo apt-get install -y build-essential git curl wget htop nvtop tmux
+  - pip install --upgrade pip setuptools wheel
+  - pip install torch torchvision torchaudio
+  - pip install jupyter numpy pandas matplotlib
+  - "nvidia-smi"
+verification_commands:
+  - "python -c \"import torch; print(f'PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}')\""
+  - nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+notes_seed: |
+  ## CUDA Dev Environment
+  - PyTorch installed via pip
+  - Common tools: htop, nvtop, tmux
+  - GPU verified with nvidia-smi

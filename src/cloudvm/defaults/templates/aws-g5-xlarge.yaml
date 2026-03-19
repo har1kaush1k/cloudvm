@@ -1,0 +1,12 @@
+id: aws-g5-xlarge
+provider: aws
+project_or_account: ""
+region: us-east-1
+zone: us-east-1a
+machine_type: g5.xlarge
+gpu_type: nvidia-a10g
+gpu_count: 1
+image_family: deep-learning-ami
+disk_gb: 200
+disk_type: gp3
+ssh_user: ec2-user

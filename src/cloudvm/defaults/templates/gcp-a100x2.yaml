@@ -1,0 +1,15 @@
+id: gcp-a100x2
+provider: gcp
+project_or_account: my-project
+region: us-central1
+zone: us-central1-a
+machine_type: a2-highgpu-2g
+gpu_type: nvidia-tesla-a100
+gpu_count: 2
+image_family: pytorch-latest-gpu
+disk_gb: 500
+disk_type: pd-ssd
+bootstrap_template: cuda-dev
+labels:
+  purpose: training
+  gpu: a100

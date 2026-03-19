@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cloudvm"
+version = "0.1.0"
+description = "CLI tool for managing cloud GPU VMs across GCP, AWS, and Azure"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "typer>=0.15",
+    "rich>=13.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+vm = "cloudvm.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cloudvm"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-mock>=3.14",
+    "ruff>=0.11",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
